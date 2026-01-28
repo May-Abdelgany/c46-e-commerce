@@ -1,0 +1,113 @@
+<div class="lg:w-3/4 mx-auto py-5 px-3">
+  <h1 class="text-4xl text-center mb-3">Login Form</h1>
+
+  @if (errorMessage()) {
+    <div
+      class="mb-4 text-sm text-white rounded-base bg-red-400 rounded-4xl text-center mt-5"
+      role="alert"
+    >
+      <p class="p-4">{{ errorMessage() }}</p>
+    </div>
+  }
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <div class="mb-4">
+      @let emailControl = loginForm.get('email');
+      <label
+        [class]="{
+          'text-green-800': emailControl?.valid && emailControl?.touched,
+          'text-red-800': emailControl?.invalid && emailControl?.touched,
+        }"
+        for="email"
+        class="block mb-2.5 text-lg text-heading capitalize"
+        >email</label
+      >
+      <input
+        formControlName="email"
+        type="text"
+        id="email"
+        [class]="{
+          'border-green-800': emailControl?.valid && emailControl?.touched,
+          'border-red-800': emailControl?.invalid && emailControl?.touched,
+        }"
+        class="border-2 text-heading text-sm rounded-2xl focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+        placeholder=" please enter your email"
+      />
+
+      @if (emailControl?.errors && emailControl?.touched) {
+        <div
+          class="flex items-start sm:items-center p-4 mb-4 text-sm text-red-800 rounded-base bg-danger-soft"
+          role="alert"
+        >
+          <p>
+            <i class="fa-solid fa-triangle-exclamation pe-3"></i>
+            @if (emailControl?.getError('required')) {
+              Email is required.
+            } @else if (emailControl?.getError('email')) {
+              Email is invalid format .
+            }
+          </p>
+        </div>
+      }
+    </div>
+
+    <div class="mb-4">
+      @let passwordControl = loginForm.get('password');
+      <label
+        [class]="{
+          'text-green-800': passwordControl?.valid && passwordControl?.touched,
+          'text-red-800': passwordControl?.invalid && passwordControl?.touched,
+        }"
+        for="password"
+        class="block mb-2.5 text-lg text-heading capitalize"
+        >password</label
+      >
+      <div class="relative">
+        <input
+          [type]="type() ? 'text' : 'password'"
+          formControlName="password"
+          [class]="{
+            'border-green-800': passwordControl?.valid && passwordControl?.touched,
+            'border-red-800': passwordControl?.invalid && passwordControl?.touched,
+          }"
+          id="password"
+          class="border-2 text-heading text-sm rounded-2xl focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+          placeholder=" please enter your password"
+        />
+        @if (type()) {
+          <i
+            class="fa-solid fa-eye absolute right-3 top-3 cursor-pointer"
+            (click)="type.set(false)"
+          ></i>
+        } @else {
+          <i
+            class="fa-solid fa-eye-slash absolute right-3 top-3 cursor-pointer"
+            (click)="type.set(true)"
+          ></i>
+        }
+      </div>
+
+      @if (passwordControl?.errors && passwordControl?.touched) {
+        <div
+          class="flex items-start sm:items-center p-4 mb-4 text-sm text-red-800 rounded-base bg-danger-soft"
+          role="alert"
+        >
+          <p>
+            <i class="fa-solid fa-triangle-exclamation pe-3"></i>
+            @if (passwordControl?.getError('required')) {
+              Password is required.
+            } @else if (passwordControl?.getError('pattern')) {
+              Password is invalid format must have 5 char at least one digit and one letter.
+            }
+          </p>
+        </div>
+      }
+    </div>
+
+    <button class="btn mx-auto block w-[250px] mt-4" [disabled]="loginForm.invalid || isLoading()">
+      Submit
+      @if (isLoading()) {
+        <i class="fa-solid fa-spinner fa-spin"></i>
+      }
+    </button>
+  </form>
+</div>

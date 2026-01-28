@@ -1,0 +1,6 @@
+::ng-deep .owl-theme .owl-carousel-inner .owl-next,
+::ng-deep .owl-theme .owl-carousel-inner .owl-prev {
+  color: green;
+  font-size: 30px;
+  background: transparent;
+}

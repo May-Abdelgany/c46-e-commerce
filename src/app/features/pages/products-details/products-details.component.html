@@ -1,0 +1,25 @@
+<section class="py-14">
+  <div class="my-container">
+    <h1 class="text-center text-5xl mb-4">Details Product</h1>
+    @if (product(); as data) {
+    <div class="grid sm:grid-cols-12 items-center gap-4">
+      <div class="col-span-3">
+        <img [src]="data?.imageCover" alt="product image" />
+      </div>
+      <div class="col-span-9">
+        <h3 class="text-3xl">{{ data?.title }}</h3>
+        <p class="text-gray-400 mb-8">{{ data?.description }}</p>
+        <span class="text-xs text-green-500">{{ data?.category?.name }}</span>
+        <div class="flex justify-between items-center">
+          <span>{{ data?.price }} $</span>
+          <div class="flex items-center">
+            <i class="fas fa-star text-yellow-300"></i>
+            <span class="text-gray-500">{{ data?.ratingsAverage }}</span>
+          </div>
+        </div>
+        <button class="btn block w-full mt-8">Add To Cart</button>
+      </div>
+    </div>
+    }
+  </div>
+</section>
